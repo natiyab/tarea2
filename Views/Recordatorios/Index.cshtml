@@ -1,0 +1,85 @@
+﻿@model IEnumerable<tarea2.Models.RecordatorioViewModel>
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container mt-2">
+    <div class="p-4 mb-4 bg-light rounded-3 shadow-sm border-start border-primary border-5 d-flex justify-content-between align-items-center">
+        <div>
+            <h1 class="display-6 fw-bold text-dark">Mis Recordatorios</h1>
+            <p class="fs-6 text-muted mb-0">Control automatizado de pendientes sincronizado con Supabase PostgreSQL.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-primary btn-lg shadow-sm">
+            <i class="bi bi-plus-circle me-1"></i> Nuevo Recordatorio
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <table class="table table-hover table-striped mb-0 align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-3">Título</th>
+                        <th>Descripción</th>
+                        <th>Fecha Programada</th>
+                        <th>Estado</th>
+                        <th>Situación</th>
+                        <th class="text-center pe-3">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold ps-3">@item.Titulo</td>
+                                <td>@item.Descripcion</td>
+                                <td>@item.FechaRecordatorio.ToString("dd/MM/yyyy hh:mm tt")</td>
+                                <td>
+                                    <span class="badge @(item.Estado == "Completado" ? "bg-success" : "bg-warning text-dark")">
+                                        @item.Estado
+                                    </span>
+                                </td>
+                                <td>
+                                    @{
+                                        string badgeClass = item.Situacion switch
+                                        {
+                                            "Finalizado" => "bg-secondary",
+                                            "Vencido" => "bg-danger",
+                                            "Hoy" => "bg-primary",
+                                            "Próximo" => "bg-info text-dark",
+                                            _ => "bg-light text-dark"
+                                        };
+                                    }
+                                    <span class="badge @badgeClass" style="min-width: 90px; display: inline-block; text-align: center;">
+                                        @item.Situacion
+                                    </span>
+                                </td>
+                                <td class="text-center pe-3">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary">
+                                            <i class="bi bi-pencil-square"></i> Editar
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;" onsubmit="return confirm('¿Seguro que deseas eliminar este recordatorio?');">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-5 fs-5">No hay recordatorios registrados para mostrar.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

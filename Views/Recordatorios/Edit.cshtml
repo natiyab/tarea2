@@ -1,0 +1,39 @@
+﻿@model tarea2.Models.RecordatorioViewModel
+
+@{
+    ViewData["Title"] = "Editar Recordatorio";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h3 class="mb-4"><i class="bi bi-pencil-square"></i> Editar Recordatorio</h3>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body bg-light">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="Titulo" class="form-label fw-bold">Título</label>
+                    <input asp-for="Titulo" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Descripcion" class="form-label fw-bold">Descripción</label>
+                    <textarea asp-for="Descripcion" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="FechaRecordatorio" class="form-label fw-bold">Fecha y Hora</label>
+                   
+                    <input asp-for="FechaRecordatorio" class="form-control" type="datetime-local" asp-format="{0:yyyy-MM-ddTHH:mm}" required />
+                </div>
+                <div class="form-check form-switch mb-4 fs-5 mt-4">
+                    <input class="form-check-input" type="checkbox" asp-for="Completado" id="chkCompletado">
+                    <label class="form-check-label fw-bold text-success" for="chkCompletado">Marcar como Completado</label>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                    <button type="submit" class="btn btn-success">Actualizar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
